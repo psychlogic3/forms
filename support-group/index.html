@@ -840,7 +840,7 @@
       const finish = ok => { if (done) return; done = true; clearTimeout(timer); sc.remove(); if (window.psychlogicSupportHealth === onHealth) delete window.psychlogicSupportHealth; if (ok) backendOkAt = Date.now(); resolve(ok); };
       const onHealth = d => finish(Boolean(d && d.type === 'psychlogic-support-health' && d.ready === true && d.version === REQUIRED_BACKEND_VERSION));
       window.psychlogicSupportHealth = onHealth;
-      sc.src = JOIN_ENDPOINT_URL + '?' + new URLSearchParams({action: 'health', _: String(Date.now())}).toString();
+      sc.src = JOIN_ENDPOINT_URL + '?action=health';
       sc.onerror = () => finish(false); timer = setTimeout(() => finish(false), 30000); document.head.appendChild(sc);
     });
   }
