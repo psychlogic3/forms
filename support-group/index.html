@@ -841,7 +841,7 @@
       const onHealth = d => finish(Boolean(d && d.type === 'psychlogic-support-health' && d.ready === true && d.version === REQUIRED_BACKEND_VERSION));
       window.psychlogicSupportHealth = onHealth;
       sc.src = JOIN_ENDPOINT_URL + '?' + new URLSearchParams({action: 'health', _: String(Date.now())}).toString();
-      sc.onerror = () => finish(false); timer = setTimeout(() => finish(false), 11000); document.head.appendChild(sc);
+      sc.onerror = () => finish(false); timer = setTimeout(() => finish(false), 30000); document.head.appendChild(sc);
     });
   }
 
